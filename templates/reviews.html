@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reviews{% endblock %}
+{% block content %}
+<h1>Reviews <span class="hint">(completed reviews only)</span></h1>
+<a class="btn" href="{{ url_for('review_edit') }}">+ New review</a>
+<table>
+<tr><th>ID</th><th>Paper</th><th>Reviewer</th><th>Score</th><th>Recommendation</th>
+    <th>Comments for authors</th><th>Confidential</th><th>Date</th><th>Actions</th></tr>
+{% for r in reviews %}
+<tr>
+  <td>{{ r.review_id }}</td>
+  <td><a href="{{ url_for('paper_detail', paper_id=r.paper_id) }}">#{{ r.paper_id }} {{ r.title }}</a></td>
+  <td>{{ r.reviewer }}</td><td>{{ r.overall_score }}</td><td>{{ r.recommendation }}</td>
+  <td>{{ r.comments_for_authors }}</td><td>{{ r.confidential_comments or '' }}</td>
+  <td>{{ r.review_submission_date }}</td>
+  <td>
+    <a class="btn secondary" href="{{ url_for('review_edit', review_id=r.review_id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('review_delete', review_id=r.review_id) }}"
+          onsubmit="return confirm('Delete this review?')"><button class="danger">Delete</button></form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Papers{% endblock %}
+{% block content %}
+<h1>Papers</h1>
+<a class="btn" href="{{ url_for('paper_edit') }}">+ New paper</a>
+<table>
+<tr><th>ID</th><th>Title</th><th>Conference / track</th><th>Status</th><th>Session</th>
+    <th>Corresponding author</th><th>Current version</th><th>Reviews</th><th>Actions</th></tr>
+{% for p in papers %}
+<tr>
+  <td>{{ p.paper_id }}</td>
+  <td><a href="{{ url_for('paper_detail', paper_id=p.paper_id) }}">{{ p.title }}</a></td>
+  <td>{{ p.acronym }} / {{ p.track_name }}</td><td>{{ p.status }}</td>
+  <td>{{ p.session_title or '-' }}</td><td>{{ p.corresponding or '-' }}</td>
+  <td>{{ 'v' ~ p.current_version if p.current_version else '-' }}</td><td>{{ p.reviews }}</td>
+  <td>
+    <a class="btn secondary" href="{{ url_for('paper_detail', paper_id=p.paper_id) }}">View</a>
+    <a class="btn secondary" href="{{ url_for('paper_edit', paper_id=p.paper_id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('paper_delete', paper_id=p.paper_id) }}"
+          onsubmit="return confirm('Delete this paper and its authorships, keywords, versions and reviews?')">
+      <button class="danger">Delete</button></form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

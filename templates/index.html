@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Research Conference and Paper Review Management System</h1>
+<p>CSCI 341 Database Systems, Assignment 3. Administrative interface over PostgreSQL (Flask + SQLAlchemy).</p>
+<table style="max-width:520px">
+  <tr><th>Table</th><th>Rows</th><th></th></tr>
+  <tr><td>Users</td><td>{{ counts.users }}</td><td><a href="{{ url_for('users') }}">manage (CRUD)</a></td></tr>
+  <tr><td>Papers</td><td>{{ counts.papers }}</td><td><a href="{{ url_for('papers') }}">manage (CRUD)</a></td></tr>
+  <tr><td>Reviews</td><td>{{ counts.reviews }}</td><td><a href="{{ url_for('reviews') }}">manage (CRUD)</a></td></tr>
+  <tr><td>Sessions</td><td>{{ counts.sessions }}</td><td><a href="{{ url_for('sessions') }}">manage (CRUD)</a></td></tr>
+  <tr><td>Conferences</td><td>{{ counts.conferences }}</td><td><a href="{{ url_for('reference') }}">read-only</a></td></tr>
+  <tr><td>Tracks</td><td>{{ counts.tracks }}</td><td><a href="{{ url_for('reference') }}">read-only</a></td></tr>
+</table>
+<div class="card">
+  <strong>Application checks enforced on every save</strong>
+  <ol>
+    <li>No self-reviews: a reviewer cannot review a paper they authored (checked when saving a review and when changing a paper's authors).</li>
+    <li>Valid session assignment: a scheduled paper must be accepted, and its track and session must belong to the same conference.</li>
+  </ol>
+</div>
+<form method="post" action="{{ url_for('reset') }}" class="card"
+      onsubmit="return confirm('Drop all tables and restore the original seed data?')">
+  <strong>Restore seed data</strong>
+  <p class="hint">Re-creates the schema and reloads the original sample dataset.</p>
+  <button class="danger">Reset database to seed data</button>
+</form>
+{% endblock %}

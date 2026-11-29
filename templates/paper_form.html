@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Paper{% endblock %}
+{% block content %}
+<h1>{{ 'Edit paper #' ~ paper_id if paper_id else 'New paper' }}</h1>
+<form method="post" class="card">
+  <label>Title</label><input type="text" name="title" value="{{ form.title or '' }}">
+  <label>Abstract</label><textarea name="abstract">{{ form.abstract or '' }}</textarea>
+  <label>Track</label>
+  <select name="track_id">
+    {% for t in tracks %}<option value="{{ t.track_id }}" {{ 'selected' if t.track_id|string == form.track_id|string }}>{{ t.acronym }} / {{ t.name }}</option>{% endfor %}
+  </select>
+  <label>Submission date</label><input type="date" name="submission_date" value="{{ form.submission_date or '' }}">
+  <label>Status</label>
+  <select name="status">
+    {% for s in statuses %}<option {{ 'selected' if s == form.status }}>{{ s }}</option>{% endfor %}
+  </select>
+  <label>Session <span class="hint">(only for accepted papers; must be in the same conference as the track)</span></label>
+  <select name="session_id">
+    <option value="">- not scheduled -</option>
+    {% for s in sessions %}<option value="{{ s.session_id }}" {{ 'selected' if s.session_id|string == form.session_id|string }}>{{ s.acronym }} / #{{ s.session_id }} {{ s.title }}</option>{% endfor %}
+  </select>
+
+  <fieldset>
+    <legend>Authors <span class="hint">(pick exactly one corresponding author; positions are unique per paper)</span></legend>
+    {% for a in author_rows %}
+    <div class="row">
+      <select name="author_id_{{ loop.index0 }}">
+        <option value="">- none -</option>
+        {% for au in authors %}<option value="{{ au.author_id }}" {{ 'selected' if au.author_id == a.author_id }}>{{ au.name }}</option>{% endfor %}
+      </select>
+      position <input type="number" name="position_{{ loop.index0 }}" value="{{ a.author_position if a.author_position is defined and a.author_position != '' else loop.index }}">
+      <input type="radio" name="corresponding" value="{{ loop.index0 }}" {{ 'checked' if a.is_corresponding }}> corresponding
+    </div>
+    {% endfor %}
+  </fieldset>
+
+  <label>Keywords <span class="hint">(one per line; stored as separate rows)</span></label>
+  <textarea name="keywords">{{ form.keywords or '' }}</textarea>
+  {% if not paper_id %}
+  <label>File location of the first version</label>
+  <input type="text" name="file_location" value="{{ form.file_location or '/files/papers/new/v1.pdf' }}">
+  {% else %}
+  <p class="hint">Versions are managed on the paper page.</p>
+  {% endif %}
+  <p><button>Save paper</button>
+     <a class="btn secondary" href="{{ url_for('papers') }}">Cancel</a></p>
+</form>
+{% endblock %}

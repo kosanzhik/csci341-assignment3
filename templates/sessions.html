@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sessions{% endblock %}
+{% block content %}
+<h1>Sessions</h1>
+<a class="btn" href="{{ url_for('session_edit') }}">+ New session</a>
+<table>
+<tr><th>ID</th><th>Title</th><th>Conference</th><th>Date</th><th>Time</th><th>Room</th><th>Chair</th>
+    <th>Assigned papers</th><th>Actions</th></tr>
+{% for s in sessions %}
+<tr>
+  <td>{{ s.session_id }}</td><td>{{ s.title }}</td><td>{{ s.acronym }} ({{ s.city }})</td>
+  <td>{{ s.session_date }}</td><td>{{ s.start_time.strftime('%H:%M') }}-{{ s.end_time.strftime('%H:%M') }}</td>
+  <td>{{ s.room_label }}</td><td>{{ s.chair }}</td><td>{{ s.papers or 'empty session' }}</td>
+  <td>
+    <a class="btn secondary" href="{{ url_for('session_edit', session_id=s.session_id) }}">Edit</a>
+    <form class="inline" method="post" action="{{ url_for('session_delete', session_id=s.session_id) }}"
+          onsubmit="return confirm('Delete this session?')"><button class="danger">Delete</button></form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<p class="hint">Papers are assigned to a session on the paper form.</p>
+{% endblock %}

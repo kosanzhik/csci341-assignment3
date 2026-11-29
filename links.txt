@@ -1,0 +1,8 @@
+Video (Google Drive, "Anyone with the link can view"):
+  <PASTE GOOGLE DRIVE LINK HERE>
+
+Deployed application:
+  <PASTE https://YOUR-SERVICE.onrender.com HERE>
+  Note: the free instance sleeps after 15 minutes without traffic; the first request can take up to a minute.
+
+Demo account: not required (the application has no authentication, as allowed by the assignment).

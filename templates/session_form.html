@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Session{% endblock %}
+{% block content %}
+<h1>{{ 'Edit session #' ~ session_id if session_id else 'New session' }}</h1>
+<form method="post" class="card">
+  <label>Conference</label>
+  <select name="conference_id">
+    {% for c in conferences %}<option value="{{ c.conference_id }}" {{ 'selected' if c.conference_id|string == form.conference_id|string }}>{{ c.acronym }} ({{ c.city }})</option>{% endfor %}
+  </select>
+  <label>Title</label><input type="text" name="title" value="{{ form.title or '' }}">
+  <label>Date</label><input type="date" name="session_date" value="{{ form.session_date or '' }}">
+  <label>Start time</label><input type="time" name="start_time" value="{{ (form.start_time|string)[:5] if form.start_time else '' }}">
+  <label>End time <span class="hint">(must be later than the start time)</span></label>
+  <input type="time" name="end_time" value="{{ (form.end_time|string)[:5] if form.end_time else '' }}">
+  <label>Room</label><input type="text" name="room_label" value="{{ form.room_label or '' }}">
+  <label>Chair <span class="hint">(a reviewer from the conference's pool)</span></label>
+  <select name="chair_id">
+    {% for r in chairs %}<option value="{{ r.reviewer_id }}" {{ 'selected' if r.reviewer_id|string == form.chair_id|string }}>{{ r.name }} - pools: {{ r.pools or 'none' }}</option>{% endfor %}
+  </select>
+  <p><button>Save session</button> <a class="btn secondary" href="{{ url_for('sessions') }}">Cancel</a></p>
+</form>
+{% endblock %}

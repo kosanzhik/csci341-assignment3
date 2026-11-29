@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Conferences{% endblock %}
+{% block content %}
+<h1>Conferences <span class="hint">(read-only, loaded by the seed script)</span></h1>
+<table>
+<tr><th>ID</th><th>Acronym</th><th>Name</th><th>City</th><th>Dates</th><th>Submission deadline</th>
+    <th>Review deadline</th><th>Host institutions</th><th>Reviewer pool</th></tr>
+{% for c in conferences %}
+<tr><td>{{ c.conference_id }}</td><td>{{ c.acronym }}</td><td>{{ c.name }}</td><td>{{ c.city }}, {{ c.country }}</td>
+    <td>{{ c.start_date }} to {{ c.end_date }}</td><td>{{ c.submission_deadline }}</td><td>{{ c.review_deadline }}</td>
+    <td>{{ c.hosts }}</td><td>{{ c.pool }}</td></tr>
+{% endfor %}
+</table>
+<h2>Tracks</h2>
+<table>
+<tr><th>ID</th><th>Conference</th><th>Track</th><th>Research area</th><th>Coordinator</th><th>Papers</th></tr>
+{% for t in tracks %}
+<tr><td>{{ t.track_id }}</td><td>{{ t.acronym }}</td><td>{{ t.name }}</td><td>{{ t.research_area }}</td>
+    <td>{{ t.coordinator }}</td><td>{{ t.papers }}</td></tr>
+{% endfor %}
+</table>
+<h2>Schedule <span class="hint">(SELECT * FROM accepted_paper_schedule, the Task 8 view)</span></h2>
+<table>
+<tr><th>Paper</th><th>Conference</th><th>Track</th><th>Session</th><th>Date</th><th>Time</th><th>Room</th>
+    <th>Chair</th><th>Corresponding author</th></tr>
+{% for r in schedule %}
+<tr><td>#{{ r.paper_id }} {{ r.paper_title }}</td><td>{{ r.acronym }}</td><td>{{ r.track_name }}</td>
+    <td>#{{ r.session_id }} {{ r.session_title }}</td><td>{{ r.session_date }}</td>
+    <td>{{ r.start_time.strftime('%H:%M') }}-{{ r.end_time.strftime('%H:%M') }}</td><td>{{ r.room_label }}</td>
+    <td>{{ r.chair_name }}</td><td>{{ r.corresponding_author }} ({{ r.corresponding_email }})</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

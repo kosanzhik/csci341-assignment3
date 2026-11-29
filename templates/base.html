@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Conference Manager{% endblock %} - CSCI 341 A3</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 0; color: #1c2430; background: #f5f6f8; }
+  nav { background: #1f3a5f; padding: 10px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  nav a { color: #fff; text-decoration: none; font-weight: 600; }
+  nav a.brand { margin-right: 14px; font-size: 1.05em; }
+  main { max-width: 1250px; margin: 18px auto; padding: 0 20px 40px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 10px 0 20px; }
+  th, td { border: 1px solid #d5d9e0; padding: 6px 9px; text-align: left; vertical-align: top; font-size: 14px; }
+  th { background: #e9edf3; }
+  .flash { padding: 10px 14px; margin: 10px 0; border-radius: 4px; font-weight: 600; }
+  .ok { background: #dff3e3; border: 1px solid #58a868; }
+  .error { background: #fde3e1; border: 1px solid #cf4a3f; }
+  form.card, .card { background: #fff; border: 1px solid #d5d9e0; padding: 16px 20px; margin: 10px 0 20px; }
+  label { display: block; margin: 9px 0 3px; font-weight: 600; font-size: 14px; }
+  input[type=text], input[type=email], input[type=number], input[type=date], input[type=time], select, textarea
+    { width: 100%; max-width: 560px; padding: 6px; box-sizing: border-box; font: inherit; }
+  textarea { min-height: 70px; }
+  .inline { display: inline; }
+  .btn, button { background: #1f3a5f; color: #fff; border: 0; padding: 6px 12px; border-radius: 4px;
+                 cursor: pointer; text-decoration: none; font-size: 14px; display: inline-block; }
+  .btn.secondary { background: #6b7686; }
+  button.danger { background: #b8372d; }
+  .hint { color: #5a6474; font-size: 13px; font-weight: 400; }
+  fieldset { border: 1px solid #d5d9e0; margin: 14px 0; padding: 8px 14px 14px; max-width: 760px; }
+  legend { font-weight: 700; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+  .row select { max-width: 300px; } .row input[type=number] { max-width: 90px; }
+  .tag { display: inline-block; background: #e9edf3; border-radius: 10px; padding: 1px 8px; margin: 1px; font-size: 12px; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('index') }}">Conference &amp; Paper Review Manager</a>
+  <a href="{{ url_for('users') }}">Users</a>
+  <a href="{{ url_for('papers') }}">Papers</a>
+  <a href="{{ url_for('reviews') }}">Reviews</a>
+  <a href="{{ url_for('sessions') }}">Sessions</a>
+  <a href="{{ url_for('reference') }}">Conferences &amp; schedule</a>
+</nav>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
